@@ -1,0 +1,3173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Stéfani Taiana — Nail Designer | São José do Rio Preto</title>
+  <meta name="description" content="Studio Stéfani Taiana — Nail Designer em São José do Rio Preto. Alongamentos em fibra de vidro, molde F1, banho de gel e acabamento espelhado para elevar sua autoestima." />
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/dtshawz5x/image/upload/v1797627065/favicon_stefani_o7cfsu.png" />
+  <link rel="apple-touch-icon" href="https://res.cloudinary.com/dtshawz5x/image/upload/v1797627065/favicon_stefani_o7cfsu.png" />
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM & TOKENS — STUDIO STÉFANI TAIANA
+       ========================================================================== */
+    :root {
+      --bg-main: #FAF6F2;          /* Creme Porcelana */
+      --bg-secondary: #F1E9E2;     /* Linho Quente */
+      --bg-white: #FFFFFF;
+      --primary: #9E1B24;          /* Bordô Rubi (Logo) */
+      --primary-hover: #7D131B;    /* Bordô Profundo */
+      --dark-bg: #2B080C;          /* Borgonha Veludo */
+      --dark-surface: #3B0E14;     /* Vinho Escuro */
+      --accent: #D6B48E;           /* Champagne Suave */
+
+      --text-main: #1F1416;        /* Café Vinho */
+      --text-muted: #635154;       /* Malva Acinzentado */
+      --text-light: #FAF6F2;       /* Creme Porcelana */
+      --text-light-muted: #E5D2D4; /* Rosé Névoa */
+
+      --border-light: rgba(158, 27, 36, 0.14);
+      --border-dark: rgba(214, 180, 142, 0.22);
+
+      --shadow-soft: 0 20px 50px -20px rgba(43, 8, 12, 0.14);
+      --shadow-float: 0 16px 40px -12px rgba(43, 8, 12, 0.22);
+
+      --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --container-max: 1280px;
+      --gutter: clamp(20px, 5vw, 80px);
+      --header-h: 78px;
+    }
+
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* Tipografia Editorial */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+
+    .eyebrow--light {
+      color: var(--accent);
+    }
+
+    .serif-title {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+    }
+
+    .serif-title em {
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .h1-hero {
+      font-size: clamp(2.65rem, 5.2vw, 5rem);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+    }
+
+    .h2-section {
+      font-size: clamp(2.1rem, 3.8vw, 3.6rem);
+    }
+
+    .h3-item {
+      font-size: clamp(1.4rem, 2vw, 1.9rem);
+      line-height: 1.2;
+    }
+
+    /* ==========================================================================
+       BARRA DE PROGRESSO DE LEITURA
+       ========================================================================== */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      z-index: 1000;
+      pointer-events: none;
+      background: transparent;
+    }
+
+    .scroll-progress__bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transform-origin: left center;
+      will-change: width;
+    }
+
+    /* ==========================================================================
+       BOTÕES & MICROINTERAÇÕES
+       ========================================================================== */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 14px 28px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: transform 0.35s var(--ease-cinema), background-color 0.35s var(--ease-cinema), color 0.35s var(--ease-cinema), box-shadow 0.35s var(--ease-cinema), border-color 0.35s var(--ease-cinema);
+      overflow: hidden;
+      will-change: transform;
+    }
+
+    .btn--primary {
+      background-color: var(--primary);
+      color: var(--text-light);
+      box-shadow: 0 12px 30px -10px rgba(158, 27, 36, 0.45);
+    }
+
+    .btn--primary:hover {
+      background-color: var(--primary-hover);
+      box-shadow: 0 18px 36px -10px rgba(125, 19, 27, 0.55);
+    }
+
+    .btn--light {
+      background-color: var(--bg-main);
+      color: var(--primary);
+      box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn--light:hover {
+      background-color: var(--bg-white);
+      color: var(--primary-hover);
+    }
+
+    .btn--outline-dark {
+      border: 1px solid var(--border-dark);
+      color: var(--text-light);
+      background: rgba(250, 246, 242, 0.04);
+    }
+
+    .btn--outline-dark:hover {
+      border-color: var(--accent);
+      background: rgba(214, 180, 142, 0.12);
+    }
+
+    .btn--compact {
+      min-height: 42px;
+      padding: 10px 22px;
+      font-size: 13px;
+    }
+
+    /* Seta ↗ animada no hover */
+    .arrow-wrap {
+      position: relative;
+      display: inline-flex;
+      width: 14px;
+      height: 14px;
+      overflow: hidden;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .arrow-wrap span {
+      display: inline-block;
+      line-height: 1;
+      transition: transform 0.4s var(--ease-cinema);
+    }
+
+    .arrow-wrap .arrow-clone {
+      position: absolute;
+      transform: translate(-120%, 120%);
+    }
+
+    .btn:hover .arrow-main,
+    .link-arrow:hover .arrow-main {
+      transform: translate(120%, -120%);
+    }
+
+    .btn:hover .arrow-clone,
+    .link-arrow:hover .arrow-clone {
+      transform: translate(0, 0);
+    }
+
+    /* Link secundário com sublinhado animado */
+    .link-editorial {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      padding-block: 6px;
+      color: var(--text-main);
+    }
+
+    .link-editorial::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.45s var(--ease-cinema);
+    }
+
+    .link-editorial:hover::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    /* ==========================================================================
+       1. HEADER FIXO MINIMALISTA + MOBILE DRAWER
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--header-h);
+      z-index: 900;
+      transition: background-color 0.4s var(--ease-cinema), backdrop-filter 0.4s var(--ease-cinema), border-color 0.4s var(--ease-cinema), height 0.4s var(--ease-cinema);
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.is-scrolled {
+      background-color: rgba(250, 246, 242, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom-color: var(--border-light);
+      height: 70px;
+    }
+
+    .site-header__inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-desktop a {
+      position: relative;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      padding-block: 6px;
+    }
+
+    .nav-desktop a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--primary);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.4s var(--ease-cinema);
+    }
+
+    .nav-desktop a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 48px;
+      height: 48px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
+      border-radius: 50%;
+      z-index: 960;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background-color: var(--text-main);
+      transition: transform 0.35s var(--ease-cinema), opacity 0.25s ease, background-color 0.35s ease;
+    }
+
+    .menu-toggle.is-open span {
+      background-color: var(--text-light);
+    }
+
+    .menu-toggle.is-open span:first-child {
+      transform: translateY(3.75px) rotate(45deg);
+    }
+
+    .menu-toggle.is-open span:last-child {
+      transform: translateY(-3.75px) rotate(-45deg);
+    }
+
+    /* Mobile Drawer Fullscreen */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      background-color: var(--dark-bg);
+      color: var(--text-light);
+      z-index: 950;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 100px var(--gutter) 40px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-12px);
+      transition: opacity 0.45s var(--ease-cinema), transform 0.45s var(--ease-cinema);
+    }
+
+    .mobile-drawer.is-open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .mobile-drawer__nav {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .mobile-drawer__nav a {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 8vw, 2.8rem);
+      font-weight: 400;
+      color: var(--text-light);
+      line-height: 1.15;
+      transition: color 0.3s ease, transform 0.3s var(--ease-cinema);
+    }
+
+    .mobile-drawer__nav a:hover {
+      color: var(--accent);
+      transform: translateX(8px);
+    }
+
+    .mobile-drawer__footer {
+      border-top: 1px solid var(--border-dark);
+      padding-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mobile-drawer__meta {
+      font-size: 13px;
+      color: var(--text-light-muted);
+    }
+
+    /* ==========================================================================
+       2. HERO EDITORIAL STICKY SCROLLYTELLING
+       ========================================================================== */
+    .hero-track {
+      position: relative;
+      height: 215vh;
+      background-color: var(--bg-main);
+    }
+
+    .hero {
+      position: sticky;
+      top: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: calc(var(--header-h) + 20px);
+      padding-bottom: clamp(44px, 5vw, 72px);
+      background-color: var(--bg-main);
+      overflow: hidden;
+    }
+
+    /* Halo radial sutil atrás da mão */
+    .hero__halo {
+      position: absolute;
+      top: 8%;
+      right: -4%;
+      width: min(700px, 75vw);
+      height: min(700px, 75vw);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(158, 27, 36, 0.08) 0%, rgba(158, 27, 36, 0.02) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Marca d'água gigante "St" com parallax */
+    .hero__watermark {
+      position: absolute;
+      top: 12%;
+      left: -2%;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(16rem, 32vw, 34rem);
+      line-height: 0.8;
+      color: var(--primary);
+      opacity: 0.04;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      will-change: transform;
+    }
+
+    .hero__grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: clamp(32px, 5vw, 68px);
+    }
+
+    .hero__tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      border: 1px solid var(--border-light);
+      background: rgba(255, 255, 255, 0.55);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      margin-bottom: 22px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      position: relative;
+    }
+
+    .pulse-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px solid var(--primary);
+      animation: pulseRing 2.2s infinite var(--ease-cinema);
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.8); opacity: 0.8; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    /* Container estável para os 2 Atos sincronizados ao scroll */
+    .hero__acts {
+      position: relative;
+      min-height: clamp(235px, 24vw, 320px);
+    }
+
+    .hero__act {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: opacity 0.55s var(--ease-cinema), transform 0.55s var(--ease-cinema);
+      will-change: opacity, transform;
+    }
+
+    .hero__act--1 {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      pointer-events: auto;
+    }
+
+    .hero__act--2 {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0);
+      pointer-events: none;
+    }
+
+    .hero__acts.is-act-2 .hero__act--1 {
+      opacity: 0;
+      transform: translate3d(0, -22px, 0);
+      pointer-events: none;
+    }
+
+    .hero__acts.is-act-2 .hero__act--2 {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      pointer-events: auto;
+    }
+
+    /* Troca de atos sem sobreposição: o texto atual sai rápido e o próximo entra depois */
+    .hero__act { transition: opacity 0.22s ease, transform 0.22s ease; }
+    .hero__acts:not(.is-act-2) .hero__act--1,
+    .hero__acts.is-act-2 .hero__act--2 {
+      transition: opacity 0.6s var(--ease-cinema) 0.26s, transform 0.6s var(--ease-cinema) 0.26s;
+    }
+
+    /* Mask Reveal nas linhas do H1 */
+    .mask-line {
+      display: block;
+      overflow: hidden;
+    }
+
+    .mask-line > span {
+      display: block;
+      transform: translateY(105%);
+      animation: maskUp 0.95s var(--ease-cinema) forwards;
+    }
+
+    .mask-line:nth-child(2) > span { animation-delay: 0.12s; }
+    .mask-line:nth-child(3) > span { animation-delay: 0.24s; }
+
+    @keyframes maskUp {
+      to { transform: translateY(0); }
+    }
+
+    .hero__title em {
+      color: var(--primary);
+    }
+
+    .hero__sub {
+      margin-top: 20px;
+      max-width: 520px;
+      font-size: clamp(15.5px, 1.25vw, 17.5px);
+      color: var(--text-muted);
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUpSoft 0.85s var(--ease-cinema) 0.35s forwards;
+    }
+
+    .hero__ctas {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUpSoft 0.85s var(--ease-cinema) 0.48s forwards;
+    }
+
+    .hero__routine {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 22px;
+      font-size: 13px;
+      color: var(--text-muted);
+      opacity: 0;
+      animation: fadeUpSoft 0.85s var(--ease-cinema) 0.6s forwards;
+    }
+
+    .hero__routine-divider {
+      width: 1px;
+      height: 14px;
+      background: var(--border-light);
+    }
+
+    /* Indicador discreto de progresso do Hero (01 / 02 + cue de scroll) */
+    .hero__scroll-hud {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .hero__step-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero__step-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: rgba(99, 81, 84, 0.55);
+      transition: color 0.35s ease;
+    }
+
+    .hero__step-bar::after {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 2px;
+      border-radius: 99px;
+      background: rgba(158, 27, 36, 0.18);
+      transition: width 0.4s var(--ease-cinema), background-color 0.35s ease;
+    }
+
+    .hero__step-bar.is-active {
+      color: var(--primary);
+    }
+
+    .hero__step-bar.is-active::after {
+      width: 40px;
+      background: var(--primary);
+    }
+
+    .hero__scroll-cue {
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: none;
+      color: var(--text-muted);
+      transition: opacity 0.45s var(--ease-cinema), transform 0.45s var(--ease-cinema);
+    }
+
+    .hero__scroll-cue.is-hidden {
+      opacity: 0;
+      transform: translateY(-4px);
+      pointer-events: none;
+    }
+
+    @keyframes fadeUpSoft {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Palco Orgânico da Mão Animada (Vídeo Scrubbing + Fallback 3D) */
+    .hero__visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero__stage {
+      position: relative;
+      width: 100%;
+      max-width: clamp(480px, 44vw, 620px);
+      aspect-ratio: 4 / 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      /* Borda dissolvida: a foto/vídeo se funde ao fundo creme, sem moldura */
+      -webkit-mask-image: radial-gradient(ellipse 100% 100% at 50% 50%, #000 62%, transparent 100%);
+      mask-image: radial-gradient(ellipse 100% 100% at 50% 50%, #000 62%, transparent 100%);
+    }
+
+    .hero__media {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      will-change: transform;
+      transform-origin: 50% 88%;
+      mix-blend-mode: multiply;
+    }
+
+    #heroVideo {
+      display: block;
+    }
+
+    #heroVideo.is-error {
+      display: none;
+    }
+
+    #heroFallbackImg {
+      display: none;
+    }
+
+    #heroFallbackImg.is-visible {
+      display: block;
+    }
+
+    /* Reflexo de luz diagonal sutil que percorre o palco no scroll */
+    .hero__sheen {
+      position: absolute;
+      inset: -20%;
+      background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.36) 50%, transparent 65%);
+      pointer-events: none;
+      transform: translate3d(-65%, 0, 0);
+      will-change: transform;
+      z-index: 2;
+    }
+
+    .hero__float-card {
+      position: absolute;
+      left: -12px;
+      bottom: 28px;
+      z-index: 4;
+      padding: 14px 20px;
+      border-radius: 16px;
+      background: rgba(250, 246, 242, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(158, 27, 36, 0.16);
+      box-shadow: var(--shadow-float);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      will-change: transform;
+      transition: transform 0.25s ease-out;
+    }
+
+    .hero__float-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #f9f3ef;
+      border: 1px solid rgba(158, 27, 36, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px;
+      flex-shrink: 0;
+    }
+
+    .hero__float-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .hero__float-text {
+      font-size: 12px;
+      line-height: 1.35;
+      color: var(--text-main);
+    }
+
+    .hero__float-text strong {
+      display: block;
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    /* ==========================================================================
+       3. MARQUEE EDITORIAL CONTÍNUO
+       ========================================================================== */
+    .marquee {
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      background: var(--bg-secondary);
+      padding-block: 18px;
+      overflow: hidden;
+      display: flex;
+      user-select: none;
+    }
+
+    .marquee__track {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      white-space: nowrap;
+      animation: marqueeScroll 28s linear infinite;
+      will-change: transform;
+    }
+
+    .marquee:hover .marquee__track {
+      animation-play-state: paused;
+    }
+
+    .marquee__item {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .marquee__dot {
+      color: var(--primary);
+      font-size: 14px;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ==========================================================================
+       4. O RITUAL EM 4 GESTOS (BORDÔ RUBI — STICKY SCROLLYTELLING)
+       ========================================================================== */
+    .ritual {
+      position: relative;
+      background: linear-gradient(180deg, #9E1B24 0%, #7A1219 100%);
+      color: var(--text-light);
+      padding-block: clamp(80px, 10vw, 140px);
+    }
+
+    .ritual__header {
+      max-width: 680px;
+      margin-bottom: clamp(48px, 6vw, 76px);
+    }
+
+    .ritual__header .h2-section {
+      margin-top: 14px;
+      color: var(--text-light);
+    }
+
+    .ritual__grid {
+      display: grid;
+      grid-template-columns: 1fr 0.95fr;
+      gap: clamp(40px, 6vw, 84px);
+      align-items: start;
+    }
+
+    .ritual__steps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .ritual-step {
+      padding: 28px 26px;
+      border-radius: 20px;
+      border: 1px solid rgba(250, 246, 242, 0.12);
+      background: rgba(250, 246, 242, 0.03);
+      cursor: pointer;
+      transition: background-color 0.45s var(--ease-cinema), border-color 0.45s var(--ease-cinema), transform 0.45s var(--ease-cinema), opacity 0.45s var(--ease-cinema);
+      opacity: 0.58;
+    }
+
+    .ritual-step.is-active,
+    .ritual-step:hover {
+      opacity: 1;
+      background: rgba(250, 246, 242, 0.09);
+      border-color: rgba(214, 180, 142, 0.48);
+      transform: translateX(6px);
+    }
+
+    .ritual-step__num {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .ritual-step__title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.2vw, 2rem);
+      font-weight: 500;
+      color: var(--text-light);
+      margin-bottom: 8px;
+    }
+
+    .ritual-step__desc {
+      font-size: 15px;
+      color: var(--text-light-muted);
+      line-height: 1.6;
+    }
+
+    .ritual-step__media {
+      display: none;
+    }
+
+    /* Painel Sticky Direito */
+    .ritual__stage-wrap {
+      position: sticky;
+      top: calc(var(--header-h) + 32px);
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .ritual__arch {
+      position: relative;
+      flex: 1;
+      aspect-ratio: 4 / 5;
+      border-radius: 999px 999px 22px 22px;
+      overflow: hidden;
+      border: 1px solid rgba(214, 180, 142, 0.35);
+      background: var(--dark-bg);
+      box-shadow: 0 30px 70px -20px rgba(43, 8, 12, 0.55);
+    }
+
+    .ritual__slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 0.7s var(--ease-cinema), transform 0.8s var(--ease-cinema);
+    }
+
+    .ritual__slide.is-active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .ritual__slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ritual__slide-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px 24px 24px;
+      background: linear-gradient(180deg, transparent 0%, rgba(43, 8, 12, 0.82) 100%);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .ritual__badge {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .ritual__caption {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      color: var(--text-light);
+    }
+
+    .ritual__progress {
+      width: 3px;
+      height: 220px;
+      background: rgba(250, 246, 242, 0.18);
+      border-radius: 99px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .ritual__progress-fill {
+      width: 100%;
+      height: 25%;
+      background: var(--accent);
+      border-radius: 99px;
+      transition: height 0.5s var(--ease-cinema);
+    }
+
+    /* ==========================================================================
+       5. VITRINE INTERATIVA DE ESTILOS (BORGONHA VELUDO)
+       ========================================================================== */
+    .styles-showcase {
+      background-color: var(--dark-bg);
+      color: var(--text-light);
+      padding-block: clamp(80px, 10vw, 140px);
+    }
+
+    .styles-showcase__top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: clamp(40px, 5vw, 64px);
+    }
+
+    .styles-showcase__top p {
+      max-width: 420px;
+      color: var(--text-light-muted);
+      font-size: 15px;
+    }
+
+    .styles-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: clamp(32px, 5vw, 68px);
+      align-items: center;
+    }
+
+    .styles-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .style-tab {
+      text-align: left;
+      padding: 24px 16px;
+      border-bottom: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: background-color 0.35s var(--ease-cinema), padding-left 0.35s var(--ease-cinema);
+    }
+
+    .style-tab:hover,
+    .style-tab.is-active {
+      background-color: rgba(214, 180, 142, 0.07);
+      padding-left: 24px;
+    }
+
+    .style-tab__index {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .style-tab__name {
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 2.2vw, 2rem);
+      color: var(--text-light);
+      font-weight: 400;
+    }
+
+    .style-tab.is-active .style-tab__name {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .style-tab__arrow {
+      font-size: 18px;
+      color: var(--accent);
+      opacity: 0.4;
+      transition: transform 0.35s var(--ease-cinema), opacity 0.35s ease;
+    }
+
+    .style-tab.is-active .style-tab__arrow,
+    .style-tab:hover .style-tab__arrow {
+      opacity: 1;
+      transform: translateX(4px);
+    }
+
+    .styles-preview {
+      position: relative;
+    }
+
+    .styles-preview__frame {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border-dark);
+      background: var(--dark-surface);
+    }
+
+    .styles-preview__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease-cinema), opacity 0.4s ease;
+    }
+
+    .styles-preview__img.is-changing {
+      opacity: 0.25;
+      transform: scale(1.05);
+    }
+
+    .styles-preview__footer {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 20px 24px;
+      border-radius: 18px;
+      background: var(--dark-surface);
+      border: 1px solid var(--border-dark);
+    }
+
+    .styles-preview__desc {
+      max-width: 360px;
+      font-size: 14px;
+      color: var(--text-light-muted);
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       6. CATÁLOGO DE SERVIÇOS SEM PREÇOS (ACORDEÃO FILTRÁVEL)
+       ========================================================================== */
+    .services {
+      background-color: var(--bg-main);
+      padding-block: clamp(80px, 10vw, 140px);
+    }
+
+    .services__header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 42px;
+    }
+
+    .services__header p {
+      max-width: 440px;
+      color: var(--text-muted);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+
+    .pill-btn {
+      min-height: 44px;
+      padding: 10px 22px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--border-light);
+      background: transparent;
+      color: var(--text-main);
+      transition: all 0.35s var(--ease-cinema);
+    }
+
+    .pill-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .pill-btn.is-active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--text-light);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .accordion {
+      border-top: 1px solid var(--border-light);
+    }
+
+    .accordion-item {
+      border-bottom: 1px solid var(--border-light);
+      transition: background-color 0.35s ease, opacity 0.35s ease;
+    }
+
+    .accordion-item.is-hidden {
+      display: none;
+    }
+
+    .accordion-item:hover {
+      background-color: rgba(158, 27, 36, 0.025);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      padding: 28px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      text-align: left;
+    }
+
+    .accordion-trigger__info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .accordion-trigger__cat {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .accordion-trigger__title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.3vw, 2.1rem);
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .accordion-trigger__sub {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .accordion-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 300;
+      color: var(--primary);
+      flex-shrink: 0;
+      transition: transform 0.4s var(--ease-cinema), background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .accordion-item.is-open .accordion-icon {
+      transform: rotate(45deg);
+      background-color: var(--primary);
+      color: var(--text-light);
+      border-color: var(--primary);
+    }
+
+    .accordion-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.45s var(--ease-cinema);
+    }
+
+    .accordion-item.is-open .accordion-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-panel__inner {
+      overflow: hidden;
+    }
+
+    .accordion-content {
+      padding: 0 12px 32px;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .accordion-content p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .accordion-ideal {
+      font-size: 13px;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .accordion-cta-wrap {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* ==========================================================================
+       7. PORTAL DE AUTOCUIDADO (EXPANSÃO DE MÁSCARA EM ARCO NO SCROLL)
+       ========================================================================== */
+    .portal-section {
+      background-color: var(--bg-main);
+      padding-block: clamp(48px, 6vw, 90px) clamp(80px, 10vw, 130px);
+      overflow: hidden;
+    }
+
+    .portal-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 44px;
+    }
+
+    .portal-header .h2-section {
+      margin-top: 12px;
+    }
+
+    .portal-stage {
+      display: flex;
+      justify-content: center;
+      padding-inline: var(--gutter);
+    }
+
+    .portal-arch {
+      position: relative;
+      width: 68%;
+      max-width: 1280px;
+      height: clamp(360px, 56vw, 620px);
+      border-radius: 360px 360px 24px 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      will-change: width, border-radius;
+      transition: width 0.12s linear, border-radius 0.12s linear;
+    }
+
+    .portal-arch img {
+      width: 100%;
+      height: 115%;
+      object-fit: cover;
+      will-change: transform;
+    }
+
+    .portal-arch__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(43, 8, 12, 0.12) 0%, rgba(43, 8, 12, 0.62) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: center;
+      padding: clamp(24px, 5vw, 56px);
+      color: var(--text-light);
+    }
+
+    .portal-arch__quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      max-width: 680px;
+      line-height: 1.2;
+    }
+
+    /* ==========================================================================
+       8. SOBRE STÉFANI TAIANA (LINHO QUENTE)
+       ========================================================================== */
+    .about {
+      background-color: var(--bg-secondary);
+      padding-block: clamp(80px, 10vw, 140px);
+    }
+
+    .about__grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(40px, 6vw, 84px);
+      align-items: center;
+    }
+
+    .about__portrait-wrap {
+      position: relative;
+    }
+
+    .about__portrait {
+      aspect-ratio: 3 / 4;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--bg-main);
+      box-shadow: var(--shadow-soft);
+      clip-path: inset(10% 0 0 0 round 24px);
+      opacity: 0;
+      transition: clip-path 1s var(--ease-cinema), opacity 0.9s var(--ease-cinema);
+    }
+
+    .about__portrait.is-visible {
+      clip-path: inset(0 0 0 0 round 24px);
+      opacity: 1;
+    }
+
+    .about__portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .about__monogram {
+      position: absolute;
+      right: -18px;
+      bottom: 28px;
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: #f9f3ef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      box-shadow: var(--shadow-float);
+      border: 2px solid rgba(158, 27, 36, 0.14);
+    }
+
+    .about__monogram img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .about__content .h2-section {
+      margin-top: 14px;
+      margin-bottom: 24px;
+    }
+
+    .about__text {
+      color: var(--text-muted);
+      font-size: 16px;
+      margin-bottom: 18px;
+    }
+
+    .pillars {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .pillar-card {
+      padding: 20px 18px;
+      border-radius: 16px;
+      background: var(--bg-main);
+      border: 1px solid var(--border-light);
+    }
+
+    .pillar-card__num {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .pillar-card__title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      line-height: 1.2;
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       9. GALERIA INSTAGRAM @stefanitaiana.nails
+       ========================================================================== */
+    .gallery {
+      background-color: var(--bg-main);
+      padding-block: clamp(80px, 10vw, 140px);
+    }
+
+    .gallery__header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto clamp(42px, 5vw, 64px);
+    }
+
+    .gallery__header .h2-section {
+      margin-top: 12px;
+      margin-bottom: 14px;
+    }
+
+    .gallery__header p {
+      color: var(--text-muted);
+    }
+
+    .gallery-mosaic {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .gallery-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+    }
+
+    .gallery-card--square {
+      aspect-ratio: 1 / 1;
+      align-self: center;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s var(--ease-cinema);
+    }
+
+    .gallery-card__overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(158, 27, 36, 0.58);
+      color: var(--text-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 22px;
+      opacity: 0;
+      transition: opacity 0.4s var(--ease-cinema);
+    }
+
+    .gallery-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-card:hover .gallery-card__overlay {
+      opacity: 1;
+    }
+
+    .gallery-card__label {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-style: italic;
+    }
+
+    .gallery-card__sub {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .gallery__cta {
+      margin-top: 48px;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       10. CTA FINAL & RODAPÉ (BORGONHA VELUDO)
+       ========================================================================== */
+    .final-cta {
+      background-color: var(--dark-bg);
+      color: var(--text-light);
+      padding-top: clamp(84px, 11vw, 140px);
+      padding-bottom: 48px;
+    }
+
+    .final-cta__box {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto clamp(56px, 7vw, 84px);
+    }
+
+    .final-cta__box .h2-section {
+      margin-top: 14px;
+      margin-bottom: 22px;
+      font-size: clamp(2.4rem, 4.8vw, 4.4rem);
+    }
+
+    .final-cta__box .h2-section em {
+      color: var(--accent);
+    }
+
+    .final-cta__box p {
+      color: var(--text-light-muted);
+      margin-bottom: 34px;
+      font-size: 16px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding-block: 40px;
+      border-top: 1px solid var(--border-dark);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .info-item__label {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .info-item__value {
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+
+    .info-item__value a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      margin-top: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    /* Logo clara oficial aplicada diretamente sobre o fundo escuro com destaque */
+    .footer-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0;
+      background: transparent;
+      border-radius: 0;
+      transition: transform 0.35s var(--ease-cinema), opacity 0.35s ease;
+    }
+
+    .footer-logo-badge:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .footer-logo-badge img {
+      height: clamp(58px, 6vw, 78px);
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.28));
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: 13px;
+      color: var(--text-light-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(229, 210, 212, 0.65);
+    }
+
+    /* ==========================================================================
+       BOTÃO FLUTUANTE DISCRETO DE WHATSAPP
+       ========================================================================== */
+    .wa-float {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 850;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border-radius: 9999px;
+      background-color: var(--primary);
+      color: var(--text-light);
+      border: 1px solid rgba(214, 180, 142, 0.55);
+      box-shadow: 0 16px 38px -10px rgba(43, 8, 12, 0.5);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(18px);
+      transition: opacity 0.45s var(--ease-cinema), transform 0.45s var(--ease-cinema), background-color 0.3s ease;
+    }
+
+    .wa-float.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .wa-float:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-3px);
+    }
+
+    /* ==========================================================================
+       SCROLL REVEAL GENÉRICO
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s var(--ease-cinema), transform 0.8s var(--ease-cinema);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       RESPONSIVIDADE DEDICADA (TABLET & MOBILE)
+       ========================================================================== */
+    @media (max-width: 1023px) {
+      .hero-track {
+        height: auto;
+      }
+
+      .hero {
+        position: relative;
+        min-height: auto;
+        padding-top: calc(var(--header-h) + 28px);
+        padding-bottom: 64px;
+      }
+
+      .hero__acts {
+        min-height: auto;
+      }
+
+      .hero__act--1 {
+        position: relative;
+        opacity: 1 !important;
+        transform: none !important;
+        pointer-events: auto !important;
+      }
+
+      .hero__act--2,
+      .hero__scroll-hud {
+        display: none;
+      }
+
+      .nav-desktop,
+      .header-actions .btn {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .hero__grid,
+      .ritual__grid,
+      .styles-grid,
+      .about__grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ritual__stage-wrap {
+        display: none;
+      }
+
+      .ritual__steps {
+        gap: 28px;
+      }
+
+      .ritual-step {
+        padding: 20px;
+        opacity: 0;
+        transform: translateY(36px) scale(0.97);
+        background: rgba(250, 246, 242, 0.07);
+        border-color: rgba(214, 180, 142, 0.28);
+        transition: opacity 0.85s var(--ease-cinema), transform 0.85s var(--ease-cinema);
+      }
+
+      .ritual-step.is-active,
+      .ritual-step:hover {
+        opacity: 0;
+        transform: translateY(36px) scale(0.97);
+      }
+
+      .ritual-step.is-mobile-visible,
+      .ritual-step.is-mobile-visible:hover {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      .ritual-step__media {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        border-radius: 160px 160px 16px 16px;
+        overflow: hidden;
+        margin-bottom: 20px;
+        border: 1px solid rgba(214, 180, 142, 0.35);
+        background: var(--dark-bg);
+      }
+
+      .ritual-step__media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.06);
+        transition: transform 1s var(--ease-cinema);
+      }
+
+      .ritual-step.is-mobile-visible .ritual-step__media img {
+        transform: scale(1);
+      }
+
+      .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .accordion-content {
+        grid-template-columns: 1fr;
+      }
+
+      .accordion-cta-wrap {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .hero {
+        padding-top: calc(var(--header-h) + 20px);
+      }
+
+      .hero__ctas {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+      }
+
+      .hero__ctas .btn {
+        width: 100%;
+      }
+
+      .hero__ctas .link-editorial {
+        justify-content: center;
+      }
+
+      .hero__float-card {
+        left: 12px;
+        right: 12px;
+        bottom: 16px;
+      }
+
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-mosaic {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .gallery-card--square {
+        aspect-ratio: 4 / 5;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about__monogram {
+        right: 12px;
+        bottom: -16px;
+        width: 68px;
+        height: 68px;
+        padding: 12px;
+      }
+
+      .wa-float span.wa-label {
+        display: none;
+      }
+
+      .wa-float {
+        padding: 14px;
+        right: 16px;
+        bottom: 18px;
+      }
+    }
+
+    /* Acessibilidade: reduz animações se o usuário preferir */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de progresso de leitura -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- 1. HEADER FIXO MINIMALISTA -->
+  <header class="site-header" id="siteHeader">
+    <div class="container site-header__inner">
+      <a href="#topo" class="brand-logo" aria-label="Studio Stéfani Taiana — Início">
+        <img src="https://res.cloudinary.com/dtshawz5x/image/upload/v1797617550/Gemini_Generated_Image_8_sdv5zv.png" alt="Logo Studio Stéfani Taiana Nail Designer" />
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <a href="#ritual">O Ritual</a>
+        <a href="#estilos">Estilos</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://wa.me/5517981552749?text=Ol%C3%A1%20St%C3%A9fani!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20no%20Studio." target="_blank" rel="noopener" class="btn btn--primary btn--compact magnetic">
+          Agendar
+          <span class="arrow-wrap" aria-hidden="true"><span class="arrow-main">↗</span><span class="arrow-clone">↗</span></span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu Mobile Fullscreen -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer__nav">
+      <a href="#ritual" class="drawer-link">O Ritual</a>
+      <a href="#estilos" class="drawer-link">Estilos</a>
+      <a href="#servicos" class="drawer-link">Serviços</a>
+      <a href="#sobre" class="drawer-link">Sobre Stéfani</a>
+      <a href="#galeria" class="drawer-link">Galeria</a>
+      <a href="#contato" class="drawer-link">Contato</a>
+    </nav>
+    <div class="mobile-drawer__footer">
+      <a href="https://wa.me/5517981552749?text=Ol%C3%A1%20St%C3%A9fani!%20Gostaria%20de%20agendar%20meu%20hor%C3%A1rio." target="_blank" rel="noopener" class="btn btn--light">
+        Agendar pelo WhatsApp
+        <span class="arrow-wrap" aria-hidden="true"><span class="arrow-main">↗</span><span class="arrow-clone">↗</span></span>
+      </a>
+      <p class="mobile-drawer__meta">São José do Rio Preto — SP • Seg a Sáb • 08:00 - 17:00</p>
+    </div>
+  </div>
+
+  <main id="topo">
+
+    <!-- 2. HERO EDITORIAL STICKY SCROLLYTELLING -->
+    <div class="hero-track" id="heroTrack">
+      <section class="hero" id="heroSection">
+        <div class="hero__halo" aria-hidden="true"></div>
+        <div class="hero__watermark" id="heroWatermark" aria-hidden="true">St</div>
+
+        <div class="container hero__grid">
+          <div class="hero__content" id="heroContent">
+            <div class="hero__tag">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              São José do Rio Preto • Studio Stéfani Taiana
+            </div>
+
+            <div class="hero__acts" id="heroActs">
+              <!-- Ato 1 (0 -> 0.48) -->
+              <div class="hero__act hero__act--1">
+                <h1 class="serif-title h1-hero hero__title">
+                  <span class="mask-line"><span>O detalhe que</span></span>
+                  <span class="mask-line"><span>transforma <em>presença</em></span></span>
+                  <span class="mask-line"><span>em <em>autoestima</em>.</span></span>
+                </h1>
+                <p class="hero__sub">
+                  Alongamentos de alta precisão, acabamento espelhado e cuidado artesanal pensados para deixar o que já é lindo ainda mais belo.
+                </p>
+              </div>
+
+              <!-- Ato 2 (0.52 -> 1.0) -->
+              <div class="hero__act hero__act--2" aria-hidden="true">
+                <h2 class="serif-title h1-hero hero__title">
+                  Cada curva pensada para <em>durar</em> com <em>leveza</em>.
+                </h2>
+                <p class="hero__sub" style="opacity: 1; transform: none; animation: none;">
+                  Estrutura anatômica em fibra de vidro, molde F1 ou gel vitrificado que acompanha sua rotina sem perder o brilho.
+                </p>
+              </div>
+            </div>
+
+            <div class="hero__ctas">
+              <a href="https://wa.me/5517981552749?text=Ol%C3%A1%20St%C3%A9fani!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20meu%20hor%C3%A1rio." target="_blank" rel="noopener" class="btn btn--primary magnetic">
+                Agendar meu horário
+                <span class="arrow-wrap" aria-hidden="true"><span class="arrow-main">↗</span><span class="arrow-clone">↗</span></span>
+              </a>
+
+              <a href="#servicos" class="link-editorial">
+                Explorar serviços <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+
+            <div class="hero__routine">
+              <span>Seg a Sáb • 08:00 - 17:00</span>
+              <span class="hero__routine-divider" aria-hidden="true"></span>
+              <span>Atendimento com hora marcada</span>
+            </div>
+
+            <div class="hero__scroll-hud" aria-hidden="true">
+              <div class="hero__step-bars">
+                <span class="hero__step-bar is-active" id="heroBar1">01</span>
+                <span class="hero__step-bar" id="heroBar2">02</span>
+              </div>
+              <span class="hero__scroll-cue" id="heroScrollCue">Role para sentir o movimento ↓</span>
+            </div>
+          </div>
+
+          <div class="hero__visual" id="heroVisual">
+            <div class="hero__stage" id="heroStage">
+              <video id="heroVideo" class="hero__media" autoplay loop muted playsinline webkit-playsinline preload="auto" src="assets/hero-hand.mp4"></video>
+              <img id="heroFallbackImg" class="hero__media" data-asset="heroHandStart" alt="Mão com unhas bordô espelhadas — Studio Stéfani Taiana" />
+              <div class="hero__sheen" id="heroSheen" aria-hidden="true"></div>
+            </div>
+
+            <div class="hero__float-card" id="heroFloatCard">
+              <div class="hero__float-icon" aria-hidden="true">
+                <img src="https://res.cloudinary.com/dtshawz5x/image/upload/v1797627065/sigla_stafani_tscedd.png" alt="" />
+              </div>
+              <div class="hero__float-text">
+                <strong>Acabamento espelhado</strong>
+                Curvatura natural &amp; alta durabilidade
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. FAIXA MARQUEE EDITORIAL -->
+    <div class="marquee" aria-label="Especialidades do Studio">
+      <div class="marquee__track">
+        <span class="marquee__item">FIBRA DE VIDRO <span class="marquee__dot">•</span></span>
+        <span class="marquee__item">MOLDE F1 <span class="marquee__dot">•</span></span>
+        <span class="marquee__item">BANHO DE GEL <span class="marquee__dot">•</span></span>
+        <span class="marquee__item">ESMALTAÇÃO EM GEL <span class="marquee__dot">•</span></span>
+        <span class="marquee__item">POSTIÇA REALISTA <span class="marquee__dot">•</span></span>
+        <span class="marquee__item">RECONSTRUÇÃO <span class="marquee__dot">•</span></span>
+        <span class="marquee__item">AUTOESTIMA <span class="marquee__dot">•</span></span>
+        <!-- Duplicação para loop contínuo perfeito -->
+        <span class="marquee__item">FIBRA DE VIDRO <span class="marquee__dot">•</span></span>
+        <span class="marquee__item">MOLDE F1 <span class="marquee__dot">•</span></span>
+        <span class="marquee__item">BANHO DE GEL <span class="marquee__dot">•</span></span>
+        <span class="marquee__item">ESMALTAÇÃO EM GEL <span class="marquee__dot">•</span></span>
+        <span class="marquee__item">POSTIÇA REALISTA <span class="marquee__dot">•</span></span>
+        <span class="marquee__item">RECONSTRUÇÃO <span class="marquee__dot">•</span></span>
+        <span class="marquee__item">AUTOESTIMA <span class="marquee__dot">•</span></span>
+      </div>
+    </div>
+
+    <!-- 4. O RITUAL EM 4 GESTOS (BORDÔ RUBI) -->
+    <section class="ritual" id="ritual">
+      <div class="container">
+        <div class="ritual__header reveal">
+          <span class="eyebrow eyebrow--light">O Ritual Stéfani Taiana</span>
+          <h2 class="serif-title h2-section">Sua assinatura, construída em <em>quatro gestos</em>.</h2>
+        </div>
+
+        <div class="ritual__grid">
+          <div class="ritual__steps" id="ritualSteps">
+            <article class="ritual-step is-active" data-step="0">
+              <div class="ritual-step__media">
+                <img data-asset="estiloNatural" alt="Preparo e saúde das unhas naturais" loading="lazy" />
+              </div>
+              <span class="ritual-step__num">01 — PREPARO &amp; SAÚDE</span>
+              <h3 class="ritual-step__title">Base limpa e lâmina preservada</h3>
+              <p class="ritual-step__desc">Cutilagem cuidadosa, higienização rigorosa e preparação técnica que protege a saúde da sua unha natural desde o primeiro toque.</p>
+            </article>
+
+            <article class="ritual-step" data-step="1">
+              <div class="ritual-step__media">
+                <img data-asset="estiloBranco" alt="Estrutura e curvatura natural" loading="lazy" />
+              </div>
+              <span class="ritual-step__num">02 — ESTRUTURA &amp; FORMA</span>
+              <h3 class="ritual-step__title">Curvatura anatômica e leveza</h3>
+              <p class="ritual-step__desc">Construção sob medida em fibra de vidro, molde F1 ou gel, equilibrando resistência para a rotina com aparência ultrafina e natural.</p>
+            </article>
+
+            <article class="ritual-step" data-step="2">
+              <div class="ritual-step__media">
+                <img data-asset="estiloFrancesinha" alt="Cor e assinatura autoral" loading="lazy" />
+              </div>
+              <span class="ritual-step__num">03 — COR &amp; ASSINATURA</span>
+              <h3 class="ritual-step__title">Personalidade em cada detalhe</h3>
+              <p class="ritual-step__desc">Do bordô intenso espelhado aos encapsulados delicados e francesinhas autorais, cada escolha traduz o seu momento.</p>
+            </article>
+
+            <article class="ritual-step" data-step="3">
+              <div class="ritual-step__media">
+                <img data-asset="heroStiletto" alt="Brilho espelhado e confiança" loading="lazy" />
+              </div>
+              <span class="ritual-step__num">04 — BRILHO &amp; CONFIANÇA</span>
+              <h3 class="ritual-step__title">Selagem impecável de longa duração</h3>
+              <p class="ritual-step__desc">Acabamento vitrificado que mantém o brilho por semanas, para você sair confiante todos os dias e pronta para curtir a vida.</p>
+            </article>
+          </div>
+
+          <div class="ritual__stage-wrap">
+            <div class="ritual__arch">
+              <div class="ritual__slide is-active" data-slide="0">
+                <img data-asset="estiloNatural" alt="Preparo e saúde das unhas naturais" loading="lazy" />
+                <div class="ritual__slide-overlay">
+                  <div>
+                    <div class="ritual__badge">Gesto 01</div>
+                    <div class="ritual__caption">Preparo &amp; Saúde</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ritual__slide" data-slide="1">
+                <img data-asset="estiloBranco" alt="Estrutura e curvatura natural" loading="lazy" />
+                <div class="ritual__slide-overlay">
+                  <div>
+                    <div class="ritual__badge">Gesto 02</div>
+                    <div class="ritual__caption">Estrutura &amp; Forma</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ritual__slide" data-slide="2">
+                <img data-asset="estiloFrancesinha" alt="Cor e assinatura autoral" loading="lazy" />
+                <div class="ritual__slide-overlay">
+                  <div>
+                    <div class="ritual__badge">Gesto 03</div>
+                    <div class="ritual__caption">Cor &amp; Assinatura</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ritual__slide" data-slide="3">
+                <img data-asset="heroStiletto" alt="Brilho espelhado e confiança" loading="lazy" />
+                <div class="ritual__slide-overlay">
+                  <div>
+                    <div class="ritual__badge">Gesto 04</div>
+                    <div class="ritual__caption">Brilho &amp; Confiança</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ritual__progress" aria-hidden="true">
+              <div class="ritual__progress-fill" id="ritualProgressFill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. VITRINE INTERATIVA DE ESTILOS (BORGONHA VELUDO) -->
+    <section class="styles-showcase" id="estilos">
+      <div class="container">
+        <div class="styles-showcase__top reveal">
+          <div>
+            <span class="eyebrow eyebrow--light">Curadoria de Acabamentos</span>
+            <h2 class="serif-title h2-section" style="margin-top: 12px;">Cada mão conta uma <em>história</em>.</h2>
+          </div>
+          <p>Explore algumas das assinaturas visuais mais pedidas no studio e escolha a expressão que mais combina com você.</p>
+        </div>
+
+        <div class="styles-grid">
+          <div class="styles-list" id="stylesList" role="tablist" aria-label="Estilos de unhas">
+            <button class="style-tab is-active" role="tab" aria-selected="true" data-style="stiletto">
+              <div>
+                <span class="style-tab__index">01 • IMPACTO</span>
+                <span class="style-tab__name">Stiletto Bordô Espelhado</span>
+              </div>
+              <span class="style-tab__arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button class="style-tab" role="tab" aria-selected="false" data-style="branco">
+              <div>
+                <span class="style-tab__index">02 • DELICADEZA</span>
+                <span class="style-tab__name">Branco Leitoso Encapsulado</span>
+              </div>
+              <span class="style-tab__arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button class="style-tab" role="tab" aria-selected="false" data-style="francesinha">
+              <div>
+                <span class="style-tab__index">03 • AUTORAL</span>
+                <span class="style-tab__name">Francesinha Vermelha Decorada</span>
+              </div>
+              <span class="style-tab__arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button class="style-tab" role="tab" aria-selected="false" data-style="natural">
+              <div>
+                <span class="style-tab__index">04 • ESSENCIAL</span>
+                <span class="style-tab__name">Naturalidade &amp; Banho de Gel</span>
+              </div>
+              <span class="style-tab__arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="styles-preview reveal">
+            <div class="styles-preview__frame">
+              <img id="stylePreviewImg" class="styles-preview__img" data-asset="estiloStiletto" alt="Stiletto Bordô Espelhado" loading="lazy" />
+            </div>
+
+            <div class="styles-preview__footer">
+              <p class="styles-preview__desc" id="stylePreviewDesc">
+                Alongamento stiletto com pigmentação bordô intensa e selagem vitrificada de alto brilho. Presença marcante e sofisticada.
+              </p>
+              <a id="stylePreviewCta" href="https://wa.me/5517981552749?text=Ol%C3%A1%20St%C3%A9fani!%20Amei%20o%20estilo%20Stiletto%20Bord%C3%B4%20Espelhado%20e%20quero%20agendar." target="_blank" rel="noopener" class="btn btn--outline-dark btn--compact">
+                Quero este estilo
+                <span class="arrow-wrap" aria-hidden="true"><span class="arrow-main">↗</span><span class="arrow-clone">↗</span></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CATÁLOGO DE SERVIÇOS (SEM PREÇOS — ACORDEÃO FILTRÁVEL) -->
+    <section class="services" id="servicos">
+      <div class="container">
+        <div class="services__header reveal">
+          <div>
+            <span class="eyebrow">Menu do Studio</span>
+            <h2 class="serif-title h2-section" style="margin-top: 12px;">Cuidados pensados para <em>você</em>.</h2>
+          </div>
+          <p>Selecione uma categoria ou abra cada serviço para conhecer os detalhes e consultar disponibilidade diretamente no WhatsApp.</p>
+        </div>
+
+        <div class="filter-pills reveal" id="serviceFilters" role="group" aria-label="Filtrar serviços por categoria">
+          <button class="pill-btn is-active" data-filter="all">Todos</button>
+          <button class="pill-btn" data-filter="alongamentos">Alongamentos</button>
+          <button class="pill-btn" data-filter="naturais">Unhas Naturais</button>
+          <button class="pill-btn" data-filter="cuidados">Cuidados &amp; Pés</button>
+        </div>
+
+        <div class="accordion" id="servicesAccordion">
+          <!-- 1. Alongamento em Fibra de Vidro -->
+          <div class="accordion-item is-open" data-category="alongamentos">
+            <button class="accordion-trigger" aria-expanded="true">
+              <div class="accordion-trigger__info">
+                <span class="accordion-trigger__cat">Alongamentos</span>
+                <span class="accordion-trigger__title">Alongamento em Fibra de Vidro</span>
+                <span class="accordion-trigger__sub">Alta resistência com aparência ultrafina e natural.</span>
+              </div>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel">
+              <div class="accordion-panel__inner">
+                <div class="accordion-content">
+                  <div>
+                    <p>Técnica artesanal de altíssima durabilidade que molda filamentos de fibra perfeitamente à anatomia das suas mãos, garantindo curvatura elegante, leveza e acabamento impecável.</p>
+                    <span class="accordion-ideal">Indicação ideal: Para quem busca unhas longas ou médias com naturalidade extrema e resistência no dia a dia.</span>
+                  </div>
+                  <div class="accordion-cta-wrap">
+                    <a href="https://wa.me/5517981552749?text=Ol%C3%A1%20St%C3%A9fani!%20Gostaria%20de%20consultar%20e%20agendar%20Alongamento%20em%20Fibra%20de%20Vidro." target="_blank" rel="noopener" class="btn btn--primary btn--compact">
+                      Consultar e agendar via WhatsApp
+                      <span class="arrow-wrap" aria-hidden="true"><span class="arrow-main">↗</span><span class="arrow-clone">↗</span></span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Alongamento Molde F1 -->
+          <div class="accordion-item" data-category="alongamentos">
+            <button class="accordion-trigger" aria-expanded="false">
+              <div class="accordion-trigger__info">
+                <span class="accordion-trigger__cat">Alongamentos</span>
+                <span class="accordion-trigger__title">Alongamento Molde F1</span>
+                <span class="accordion-trigger__sub">Estrutura simétrica e curvatura elegante com agilidade.</span>
+              </div>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel">
+              <div class="accordion-panel__inner">
+                <div class="accordion-content">
+                  <div>
+                    <p>Construção de precisão utilizando moldes anatômicos que entregam superfície lisa, simetria perfeita e acabamento espelhado com excelente otimização do tempo de atendimento.</p>
+                    <span class="accordion-ideal">Indicação ideal: Para quem deseja um alongamento estruturado, uniforme e sofisticado com praticidade.</span>
+                  </div>
+                  <div class="accordion-cta-wrap">
+                    <a href="https://wa.me/5517981552749?text=Ol%C3%A1%20St%C3%A9fani!%20Gostaria%20de%20consultar%20e%20agendar%20Alongamento%20Molde%20F1." target="_blank" rel="noopener" class="btn btn--primary btn--compact">
+                      Consultar e agendar via WhatsApp
+                      <span class="arrow-wrap" aria-hidden="true"><span class="arrow-main">↗</span><span class="arrow-clone">↗</span></span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Banho de Gel -->
+          <div class="accordion-item" data-category="naturais">
+            <button class="accordion-trigger" aria-expanded="false">
+              <div class="accordion-trigger__info">
+                <span class="accordion-trigger__cat">Unhas Naturais</span>
+                <span class="accordion-trigger__title">Banho de Gel</span>
+                <span class="accordion-trigger__sub">Blindagem protetora que fortalece e evita quebras.</span>
+              </div>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel">
+              <div class="accordion-panel__inner">
+                <div class="accordion-content">
+                  <div>
+                    <p>Aplicação de uma camada estruturada de gel diretamente sobre o comprimento da sua unha natural, criando proteção extra contra quebras e lascas enquanto mantém o brilho por semanas.</p>
+                    <span class="accordion-ideal">Indicação ideal: Para quem ama suas unhas naturais e quer mantê-las fortes, alinhadas e sempre bonitas.</span>
+                  </div>
+                  <div class="accordion-cta-wrap">
+                    <a href="https://wa.me/5517981552749?text=Ol%C3%A1%20St%C3%A9fani!%20Gostaria%20de%20consultar%20e%20agendar%20Banho%20de%20Gel." target="_blank" rel="noopener" class="btn btn--primary btn--compact">
+                      Consultar e agendar via WhatsApp
+                      <span class="arrow-wrap" aria-hidden="true"><span class="arrow-main">↗</span><span class="arrow-clone">↗</span></span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Esmaltação em Gel / Unha Natural -->
+          <div class="accordion-item" data-category="naturais">
+            <button class="accordion-trigger" aria-expanded="false">
+              <div class="accordion-trigger__info">
+                <span class="accordion-trigger__cat">Unhas Naturais</span>
+                <span class="accordion-trigger__title">Esmaltação em Gel / Unha Natural</span>
+                <span class="accordion-trigger__sub">Cor vibrante, secagem imediata e brilho espelhado duradouro.</span>
+              </div>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel">
+              <div class="accordion-panel__inner">
+                <div class="accordion-content">
+                  <div>
+                    <p>Esmaltação de alta pigmentação curada em cabine LED para secagem instantânea. Você sai do studio pronta, sem risco de borrar e com brilho intenso que não descasca facilmente.</p>
+                    <span class="accordion-ideal">Indicação ideal: Para viagens, eventos especiais ou rotina agitada com unhas sempre impecáveis.</span>
+                  </div>
+                  <div class="accordion-cta-wrap">
+                    <a href="https://wa.me/5517981552749?text=Ol%C3%A1%20St%C3%A9fani!%20Gostaria%20de%20consultar%20e%20agendar%20Esmalta%C3%A7%C3%A3o%20em%20Gel%20na%20Unha%20Natural." target="_blank" rel="noopener" class="btn btn--primary btn--compact">
+                      Consultar e agendar via WhatsApp
+                      <span class="arrow-wrap" aria-hidden="true"><span class="arrow-main">↗</span><span class="arrow-clone">↗</span></span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Postiça Realista -->
+          <div class="accordion-item" data-category="alongamentos">
+            <button class="accordion-trigger" aria-expanded="false">
+              <div class="accordion-trigger__info">
+                <span class="accordion-trigger__cat">Alongamentos</span>
+                <span class="accordion-trigger__title">Postiça Realista</span>
+                <span class="accordion-trigger__sub">Praticidade com acabamento de salão, esmaltação e decoração.</span>
+              </div>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel">
+              <div class="accordion-panel__inner">
+                <div class="accordion-content">
+                  <div>
+                    <p>Aplicação cuidadosa com encaixe rente à cutícula e acabamento refinado que dispensa o aspecto artificial, já incluindo esmaltação impecável e decoração personalizada ao seu gosto.</p>
+                    <span class="accordion-ideal">Indicação ideal: Para ocasiões especiais ou para quem quer transformação imediata com visual natural.</span>
+                  </div>
+                  <div class="accordion-cta-wrap">
+                    <a href="https://wa.me/5517981552749?text=Ol%C3%A1%20St%C3%A9fani!%20Gostaria%20de%20consultar%20e%20agendar%20Posti%C3%A7a%20Realista." target="_blank" rel="noopener" class="btn btn--primary btn--compact">
+                      Consultar e agendar via WhatsApp
+                      <span class="arrow-wrap" aria-hidden="true"><span class="arrow-main">↗</span><span class="arrow-clone">↗</span></span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Pé e Mão -->
+          <div class="accordion-item" data-category="cuidados">
+            <button class="accordion-trigger" aria-expanded="false">
+              <div class="accordion-trigger__info">
+                <span class="accordion-trigger__cat">Cuidados &amp; Pés</span>
+                <span class="accordion-trigger__title">Pé e Mão</span>
+                <span class="accordion-trigger__sub">Ritual clássico de cuidado completo com acabamento delicado.</span>
+              </div>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel">
+              <div class="accordion-panel__inner">
+                <div class="accordion-content">
+                  <div>
+                    <p>Cuidado tradicional completo para mãos e pés, unindo cutilagem limpa, lixamento harmonioso e esmaltação caprichada para renovar sua sensação de bem-estar.</p>
+                    <span class="accordion-ideal">Indicação ideal: Para sua manutenção semanal de autocuidado e leveza.</span>
+                  </div>
+                  <div class="accordion-cta-wrap">
+                    <a href="https://wa.me/5517981552749?text=Ol%C3%A1%20St%C3%A9fani!%20Gostaria%20de%20consultar%20e%20agendar%20P%C3%A9%20e%20M%C3%A3o." target="_blank" rel="noopener" class="btn btn--primary btn--compact">
+                      Consultar e agendar via WhatsApp
+                      <span class="arrow-wrap" aria-hidden="true"><span class="arrow-main">↗</span><span class="arrow-clone">↗</span></span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. Reconstrução de Unha do Pé -->
+          <div class="accordion-item" data-category="cuidados">
+            <button class="accordion-trigger" aria-expanded="false">
+              <div class="accordion-trigger__info">
+                <span class="accordion-trigger__cat">Cuidados &amp; Pés</span>
+                <span class="accordion-trigger__title">Reconstrução de Unha do Pé</span>
+                <span class="accordion-trigger__sub">Técnica estética cuidadosa para devolver sua autoestima.</span>
+              </div>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-panel">
+              <div class="accordion-panel__inner">
+                <div class="accordion-content">
+                  <div>
+                    <p>Procedimento delicado de reconstrução estética que restaura o formato e a aparência natural de unhas danificadas ou quebradas, trazendo conforto e segurança para usar calçados abertos.</p>
+                    <span class="accordion-ideal">Indicação ideal: Para restaurar o aspecto saudável e natural da unha com acolhimento e precisão.</span>
+                  </div>
+                  <div class="accordion-cta-wrap">
+                    <a href="https://wa.me/5517981552749?text=Ol%C3%A1%20St%C3%A9fani!%20Gostaria%20de%20consultar%20e%20agendar%20Reconstru%C3%A7%C3%A3o%20de%20Unha%20do%20P%C3%A9." target="_blank" rel="noopener" class="btn btn--primary btn--compact">
+                      Consultar e agendar via WhatsApp
+                      <span class="arrow-wrap" aria-hidden="true"><span class="arrow-main">↗</span><span class="arrow-clone">↗</span></span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PORTAL DE AUTOCUIDADO (EXPANSÃO DE MÁSCARA EM ARCO NO SCROLL) -->
+    <section class="portal-section" id="portalSection">
+      <div class="container portal-header reveal">
+        <span class="eyebrow">Um Tempo Para Você</span>
+        <h2 class="serif-title h2-section">Não é terapia, mas é <em>terapêutico</em>.</h2>
+      </div>
+
+      <div class="portal-stage">
+        <div class="portal-arch" id="portalArch">
+          <img id="portalImg" data-asset="portalStudio" alt="Atmosfera de autocuidado no Studio Stéfani Taiana" loading="lazy" />
+          <div class="portal-arch__overlay">
+            <p class="portal-arch__quote">“Um momento de pausa para cuidar de si e sair ainda mais confiante.”</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. SOBRE STÉFANI TAIANA -->
+    <section class="about" id="sobre">
+      <div class="container about__grid">
+        <div class="about__portrait-wrap">
+          <div class="about__portrait reveal" id="aboutPortrait">
+            <img data-asset="sobreStefani" alt="Retrato de Stéfani Taiana — Nail Designer em São José do Rio Preto" loading="lazy" />
+          </div>
+          <div class="about__monogram" aria-hidden="true">
+            <img src="https://res.cloudinary.com/dtshawz5x/image/upload/v1797627065/sigla_stafani_tscedd.png" alt="" />
+          </div>
+        </div>
+
+        <div class="about__content reveal">
+          <span class="eyebrow">Quem Assina Cada Detalhe</span>
+          <h2 class="serif-title h2-section">Técnica no olhar.<br />Delicadeza no <em>fazer</em>.</h2>
+          <p class="about__text">
+            Em São José do Rio Preto, <strong>Stéfani Taiana</strong> une precisão técnica, atualização constante em workshops e um atendimento acolhedor para transformar cada horário em um ritual exclusivo de autoestima.
+          </p>
+          <p class="about__text">
+            Mais do que estética, cada acabamento nasce da escuta atenta e do cuidado artesanal para valorizar a beleza natural das suas mãos — deixando o que já é lindo ainda mais belo.
+          </p>
+
+          <div class="pillars">
+            <div class="pillar-card">
+              <span class="pillar-card__num">01</span>
+              <h3 class="pillar-card__title">Confiante todos os dias</h3>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-card__num">02</span>
+              <h3 class="pillar-card__title">Autoestima elevada</h3>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-card__num">03</span>
+              <h3 class="pillar-card__title">Pronta para curtir a vida</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. GALERIA INSTAGRAM @stefanitaiana.nails -->
+    <section class="gallery" id="galeria">
+      <div class="container">
+        <div class="gallery__header reveal">
+          <span class="eyebrow">@stefanitaiana.nails</span>
+          <h2 class="serif-title h2-section">Detalhes que <em>inspiram</em>.</h2>
+          <p>Acompanhe os bastidores, cores da estação e acabamentos reais produzidos diariamente no studio.</p>
+        </div>
+
+        <div class="gallery-mosaic">
+          <a href="https://www.instagram.com/stefanitaiana.nails/" target="_blank" rel="noopener" class="gallery-card reveal">
+            <img data-asset="galeria1" alt="Trabalho de nail design 1 — Studio Stéfani Taiana" loading="lazy" />
+            <div class="gallery-card__overlay">
+              <span class="gallery-card__label">Stiletto Bordô</span>
+              <span class="gallery-card__sub">Ver no Instagram ↗</span>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/stefanitaiana.nails/" target="_blank" rel="noopener" class="gallery-card gallery-card--square reveal">
+            <img data-asset="galeria2" alt="Trabalho de nail design 2 — Studio Stéfani Taiana" loading="lazy" />
+            <div class="gallery-card__overlay">
+              <span class="gallery-card__label">Branco Encapsulado</span>
+              <span class="gallery-card__sub">Ver no Instagram ↗</span>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/stefanitaiana.nails/" target="_blank" rel="noopener" class="gallery-card reveal">
+            <img data-asset="galeria3" alt="Trabalho de nail design 3 — Studio Stéfani Taiana" loading="lazy" />
+            <div class="gallery-card__overlay">
+              <span class="gallery-card__label">Francesinha Autoral</span>
+              <span class="gallery-card__sub">Ver no Instagram ↗</span>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/stefanitaiana.nails/" target="_blank" rel="noopener" class="gallery-card gallery-card--square reveal">
+            <img data-asset="galeria4" alt="Trabalho de nail design 4 — Studio Stéfani Taiana" loading="lazy" />
+            <div class="gallery-card__overlay">
+              <span class="gallery-card__label">Brilho Natural</span>
+              <span class="gallery-card__sub">Ver no Instagram ↗</span>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/stefanitaiana.nails/" target="_blank" rel="noopener" class="gallery-card reveal">
+            <img data-asset="galeria5" alt="Trabalho de nail design 5 — Studio Stéfani Taiana" loading="lazy" />
+            <div class="gallery-card__overlay">
+              <span class="gallery-card__label">Fibra de Vidro</span>
+              <span class="gallery-card__sub">Ver no Instagram ↗</span>
+            </div>
+          </a>
+
+          <a href="https://www.instagram.com/stefanitaiana.nails/" target="_blank" rel="noopener" class="gallery-card gallery-card--square reveal">
+            <img data-asset="galeria6" alt="Trabalho de nail design 6 — Studio Stéfani Taiana" loading="lazy" />
+            <div class="gallery-card__overlay">
+              <span class="gallery-card__label">Acabamento Gel</span>
+              <span class="gallery-card__sub">Ver no Instagram ↗</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="gallery__cta reveal">
+          <a href="https://www.instagram.com/stefanitaiana.nails/" target="_blank" rel="noopener" class="btn btn--primary magnetic">
+            Ver mais no Instagram @stefanitaiana.nails
+            <span class="arrow-wrap" aria-hidden="true"><span class="arrow-main">↗</span><span class="arrow-clone">↗</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 10. SEÇÃO FINAL DE CONVERSÃO & RODAPÉ -->
+  <footer class="final-cta" id="contato">
+    <div class="container">
+      <div class="final-cta__box reveal">
+        <span class="eyebrow eyebrow--light">Seu Próximo Momento</span>
+        <h2 class="serif-title h2-section">Pronta para elevar sua <em>autoestima</em>?</h2>
+        <p>Reserve seu horário diretamente pelo WhatsApp e viva uma experiência de cuidado feita sob medida para você em São José do Rio Preto.</p>
+        <a href="https://wa.me/5517981552749?text=Ol%C3%A1%20St%C3%A9fani!%20Quero%20agendar%20meu%20hor%C3%A1rio%20no%20Studio." target="_blank" rel="noopener" class="btn btn--light magnetic">
+          Agendar pelo WhatsApp
+          <span class="arrow-wrap" aria-hidden="true"><span class="arrow-main">↗</span><span class="arrow-clone">↗</span></span>
+        </a>
+      </div>
+
+      <div class="info-grid reveal">
+        <div>
+          <span class="info-item__label">Localização</span>
+          <p class="info-item__value">São José do Rio Preto — SP</p>
+        </div>
+        <div>
+          <span class="info-item__label">Horário de Atendimento</span>
+          <p class="info-item__value">Seg a Sáb<br />08:00 - 17:00</p>
+        </div>
+        <div>
+          <span class="info-item__label">WhatsApp</span>
+          <p class="info-item__value">
+            <a href="https://wa.me/5517981552749?text=Ol%C3%A1%20St%C3%A9fani!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20hor%C3%A1rios." target="_blank" rel="noopener">(17) 98155-2749</a>
+          </p>
+        </div>
+        <div>
+          <span class="info-item__label">Instagram</span>
+          <p class="info-item__value">
+            <a href="https://www.instagram.com/stefanitaiana.nails/" target="_blank" rel="noopener">@stefanitaiana.nails ↗</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <a href="#topo" class="footer-logo-badge" aria-label="Voltar ao topo">
+          <img src="https://res.cloudinary.com/dtshawz5x/image/upload/v1797627065/id_stafani_clara_bmlh8r.png" alt="Studio Stéfani Taiana" />
+        </a>
+
+        <nav class="footer-links" aria-label="Links do rodapé">
+          <a href="#ritual">O Ritual</a>
+          <a href="#estilos">Estilos</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#galeria">Galeria</a>
+        </nav>
+
+        <p class="footer-copy">© <span id="currentYear"></span> Studio Stéfani Taiana — Nail Designer.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão Flutuante Discreto de WhatsApp -->
+  <a href="https://wa.me/5517981552749?text=Ol%C3%A1%20St%C3%A9fani!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener" class="wa-float" id="waFloat" aria-label="Agendar horário pelo WhatsApp">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+    </svg>
+    <span class="wa-label">Agendar horário</span>
+  </a>
+
+  <script>
+    /* ==========================================================================
+       CONFIGURAÇÃO INTELIGENTE DE IMAGENS (PASTA LOCAL assets/ + FALLBACK EDITORIAL)
+       Basta salvar as fotos reais na pasta "assets/" com estes nomes exatos.
+       Enquanto a pasta local não existir, o fallback editorial entra automaticamente.
+       ========================================================================== */
+    const ASSETS = {
+      // Vídeo principal do Hero (scrubbing sincronizado ao scroll): assets/hero-hand.mp4
+      heroHandStart: {
+        local: 'assets/hero-hand-start.jpeg',
+        fallback: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1000&q=85'
+      },
+      heroStiletto: {
+        local: 'assets/hero-stiletto.webp',
+        fallback: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1000&q=85'
+      },
+      estiloStiletto: {
+        local: 'assets/estilo-stiletto.webp',
+        fallback: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1000&q=85'
+      },
+      estiloBranco: {
+        local: 'assets/estilo-branco.webp',
+        fallback: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=1000&q=85'
+      },
+      estiloFrancesinha: {
+        local: 'assets/estilo-francesinha.webp',
+        fallback: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=1000&q=85'
+      },
+      estiloNatural: {
+        local: 'assets/estilo-natural.webp',
+        fallback: 'https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=1000&q=85'
+      },
+      portalStudio: {
+        local: 'assets/portal-studio.jpg',
+        fallback: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=85'
+      },
+      sobreStefani: {
+        local: 'assets/sobre-stefani.jpeg',
+        fallback: 'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=1000&q=85'
+      },
+      galeria1: {
+        local: 'assets/galeria-1.webp',
+        fallback: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80'
+      },
+      galeria2: {
+        local: 'assets/galeria-2.webp',
+        fallback: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=80'
+      },
+      galeria3: {
+        local: 'assets/galeria-3.webp',
+        fallback: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=800&q=80'
+      },
+      galeria4: {
+        local: 'assets/galeria-4.webp',
+        fallback: 'https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=80'
+      },
+      galeria5: {
+        local: 'assets/galeria-5.webp',
+        fallback: 'https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=800&q=80'
+      },
+      galeria6: {
+        local: 'assets/galeria-6.webp',
+        fallback: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80'
+      }
+    };
+
+    // Aplica automaticamente o caminho local com fallback seguro via onerror
+    function applyAssetImage(imgEl, key) {
+      const asset = ASSETS[key];
+      if (!asset || !imgEl) return;
+      imgEl.onerror = function () {
+        this.onerror = null;
+        this.src = asset.fallback;
+      };
+      imgEl.src = asset.local;
+    }
+
+    document.querySelectorAll('img[data-asset]').forEach((img) => {
+      applyAssetImage(img, img.dataset.asset);
+    });
+
+    // Ano dinâmico no rodapé
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    /* ==========================================================================
+       HEADER, BARRA DE PROGRESSO, HERO SCROLLYTELLING & PORTAL EXPANSIVO
+       ========================================================================== */
+    const header = document.getElementById('siteHeader');
+    const progressBar = document.getElementById('scrollProgressBar');
+    const waFloat = document.getElementById('waFloat');
+    const heroTrack = document.getElementById('heroTrack');
+    const heroWatermark = document.getElementById('heroWatermark');
+    const heroActs = document.getElementById('heroActs');
+    const heroBar1 = document.getElementById('heroBar1');
+    const heroBar2 = document.getElementById('heroBar2');
+    const heroScrollCue = document.getElementById('heroScrollCue');
+    const heroVideo = document.getElementById('heroVideo');
+    const heroFallbackImg = document.getElementById('heroFallbackImg');
+    const heroSheen = document.getElementById('heroSheen');
+    const heroFloatCard = document.getElementById('heroFloatCard');
+    const portalSection = document.getElementById('portalSection');
+    const portalArch = document.getElementById('portalArch');
+    const portalImg = document.getElementById('portalImg');
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let heroTargetProgress = 0;
+    let heroCurrentProgress = 0;
+    let heroVideoReady = false;
+    let heroMouseX = 0;
+    let heroMouseY = 0;
+
+    function syncHeroVideoMode() {
+      if (!heroVideo) return;
+      if (window.innerWidth >= 1024) {
+        // Desktop: pausa o autoplay para controlar pelo scroll (scrubbing)
+        heroVideo.loop = false;
+        heroVideo.pause();
+      } else {
+        // Mobile: roda em loop contínuo e suave
+        heroVideo.loop = true;
+        heroVideo.muted = true;
+        heroVideo.play().catch(() => {});
+      }
+    }
+
+    if (heroVideo) {
+      heroVideo.addEventListener('loadedmetadata', () => {
+        if (heroVideo.duration && !Number.isNaN(heroVideo.duration)) {
+          heroVideoReady = true;
+          syncHeroVideoMode();
+        }
+      });
+      heroVideo.addEventListener('error', () => {
+        heroVideoReady = false;
+        heroVideo.classList.add('is-error');
+        if (heroFallbackImg) heroFallbackImg.classList.add('is-visible');
+      });
+      window.addEventListener('resize', syncHeroVideoMode, { passive: true });
+      syncHeroVideoMode();
+    }
+
+    function updateHeroProgressTarget() {
+      if (!heroTrack || window.innerWidth < 1024) {
+        heroTargetProgress = 0;
+        return;
+      }
+      const rect = heroTrack.getBoundingClientRect();
+      const scrollable = Math.max(1, heroTrack.offsetHeight - window.innerHeight);
+      const raw = -rect.top / scrollable;
+      heroTargetProgress = Math.max(0, Math.min(1, raw));
+    }
+
+    function renderHeroFrame() {
+      if (!prefersReducedMotion && window.innerWidth >= 1024) {
+        // Interpolação suave (lerp) para scrubbing fluido ao descer e subir
+        heroCurrentProgress += (heroTargetProgress - heroCurrentProgress) * 0.1;
+        const p = heroCurrentProgress;
+
+        // 1. Troca de Atos (Ato 1: 0 -> 0.48 | Ato 2: 0.52 -> 1.0)
+        const isAct2 = p >= 0.5;
+        if (heroActs) {
+          heroActs.classList.toggle('is-act-2', isAct2);
+          const act1 = heroActs.querySelector('.hero__act--1');
+          const act2 = heroActs.querySelector('.hero__act--2');
+          if (act1) act1.setAttribute('aria-hidden', String(isAct2));
+          if (act2) act2.setAttribute('aria-hidden', String(!isAct2));
+        }
+        if (heroBar1 && heroBar2) {
+          heroBar1.classList.toggle('is-active', !isAct2);
+          heroBar2.classList.toggle('is-active', isAct2);
+        }
+        if (heroScrollCue) {
+          heroScrollCue.classList.toggle('is-hidden', p > 0.06);
+        }
+
+        // 2. Parallax na marca d'água "St"
+        if (heroWatermark) {
+          heroWatermark.style.transform = `translate3d(${p * 36}px, ${p * 64}px, 0)`;
+        }
+
+        // 3. Vídeo Scrubbing ou Fallback 3D cinematográfico
+        if (heroVideoReady && heroVideo && heroVideo.duration) {
+          const targetTime = p * heroVideo.duration;
+          if (Math.abs(heroVideo.currentTime - targetTime) > 0.015) {
+            heroVideo.currentTime = targetTime;
+          }
+        } else if (heroFallbackImg) {
+          const e = p * p * (3 - 2 * p);
+          heroFallbackImg.style.transform =
+            `perspective(1400px) translate3d(${(e * 2.5).toFixed(2)}%, ${(-e * 2.2).toFixed(2)}%, 0) rotateY(${(-24 * e).toFixed(2)}deg) rotateZ(${(9 * e).toFixed(2)}deg) scale(${(1 + 0.08 * e).toFixed(4)})`;
+        }
+
+        // 4. Reflexo de luz diagonal percorrendo o palco
+        if (heroSheen) {
+          const sheenX = -65 + p * 130;
+          heroSheen.style.transform = `translate3d(${sheenX}%, 0, 0)`;
+        }
+
+        // 5. Card flutuante reagindo ao mouse + scroll
+        if (heroFloatCard) {
+          heroFloatCard.style.transform = `translate3d(${heroMouseX}px, ${heroMouseY - p * 18}px, 0)`;
+        }
+      }
+
+      requestAnimationFrame(renderHeroFrame);
+    }
+
+    requestAnimationFrame(renderHeroFrame);
+
+    function handleScroll() {
+      const scrollY = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
+
+      // Barra de progresso
+      progressBar.style.width = `${progress}%`;
+
+      // Header glassmorphism e botão flutuante WhatsApp
+      header.classList.toggle('is-scrolled', scrollY > 24);
+      waFloat.classList.toggle('is-visible', scrollY > 420);
+
+      // Atualiza alvo do Hero Scrollytelling
+      updateHeroProgressTarget();
+
+      // Expansão do Portal em Arco no scroll (desktop, tablet e mobile)
+      if (portalSection && portalArch) {
+        const rect = portalSection.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const raw = (vh - rect.top) / (vh + rect.height * 0.45);
+        const clamped = Math.max(0, Math.min(1, raw));
+
+        const isMobile = window.innerWidth < 768;
+        const startWidth = isMobile ? 76 : 66;
+        const startRadius = isMobile ? 200 : 340;
+
+        const widthPct = startWidth + clamped * (100 - startWidth);
+        const radiusPx = Math.round(startRadius - clamped * (startRadius - 24));
+        portalArch.style.width = `${widthPct}%`;
+        portalArch.style.borderRadius = `${radiusPx}px ${radiusPx}px 24px 24px`;
+
+        if (portalImg) {
+          portalImg.style.transform = `translate3d(0, ${(clamped - 0.5) * -40}px, 0)`;
+        }
+      }
+    }
+
+    function forceScrollTop() {
+      const root = document.documentElement;
+      const prevBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      requestAnimationFrame(() => {
+        root.style.scrollBehavior = prevBehavior;
+      });
+    }
+
+    forceScrollTop();
+    window.addEventListener('load', () => {
+      forceScrollTop();
+      setTimeout(forceScrollTop, 50);
+    });
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) forceScrollTop();
+    });
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', updateHeroProgressTarget, { passive: true });
+    handleScroll();
+
+    /* ==========================================================================
+       MENU MOBILE DRAWER
+       ========================================================================== */
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+
+    function toggleDrawer(forceClose = false) {
+      const isOpen = forceClose ? false : !mobileDrawer.classList.contains('is-open');
+      mobileDrawer.classList.toggle('is-open', isOpen);
+      menuToggle.classList.toggle('is-open', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    }
+
+    menuToggle.addEventListener('click', () => toggleDrawer());
+    document.querySelectorAll('.drawer-link').forEach((link) => {
+      link.addEventListener('click', () => toggleDrawer(true));
+    });
+
+    /* ==========================================================================
+       SCROLL REVEAL (INTERSECTION OBSERVER)
+       ========================================================================== */
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    /* ==========================================================================
+       O RITUAL EM 4 GESTOS (SCROLL + CLIQUE SINCRONIZADOS)
+       ========================================================================== */
+    const ritualSteps = document.querySelectorAll('.ritual-step');
+    const ritualSlides = document.querySelectorAll('.ritual__slide');
+    const ritualProgressFill = document.getElementById('ritualProgressFill');
+
+    function activateRitualStep(index) {
+      ritualSteps.forEach((step, i) => step.classList.toggle('is-active', i === index));
+      ritualSlides.forEach((slide, i) => slide.classList.toggle('is-active', i === index));
+      if (ritualProgressFill) {
+        ritualProgressFill.style.height = `${(index + 1) * 25}%`;
+      }
+    }
+
+    ritualSteps.forEach((step, idx) => {
+      step.addEventListener('click', () => activateRitualStep(idx));
+    });
+
+    const ritualObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && window.innerWidth >= 1024) {
+            const idx = Number(entry.target.dataset.step);
+            activateRitualStep(idx);
+          }
+        });
+      },
+      { threshold: 0.65, rootMargin: '-15% 0px -25% 0px' }
+    );
+
+    ritualSteps.forEach((step) => ritualObserver.observe(step));
+
+    const ritualMobileObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-mobile-visible');
+            ritualMobileObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.22, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    ritualSteps.forEach((step) => ritualMobileObserver.observe(step));
+
+    /* ==========================================================================
+       VITRINE INTERATIVA DE ESTILOS
+       ========================================================================== */
+    const STYLES_DATA = {
+      stiletto: {
+        assetKey: 'estiloStiletto',
+        alt: 'Stiletto Bordô Espelhado',
+        desc: 'Alongamento stiletto com pigmentação bordô intensa e selagem vitrificada de alto brilho. Presença marcante e sofisticada.',
+        waMsg: 'Olá Stéfani! Amei o estilo Stiletto Bordô Espelhado e quero agendar.'
+      },
+      branco: {
+        assetKey: 'estiloBranco',
+        alt: 'Branco Leitoso Encapsulado',
+        desc: 'Base branca leitosa super delicada combinada com encapsulado de madrepérola e folha de prata para um brilho sutil e elegante.',
+        waMsg: 'Olá Stéfani! Amei o estilo Branco Leitoso Encapsulado e quero agendar.'
+      },
+      francesinha: {
+        assetKey: 'estiloFrancesinha',
+        alt: 'Francesinha Vermelha Decorada',
+        desc: 'Francesinha vermelha de traço preciso com detalhes autorais, pedraria delicada e acabamento impecável para destacar suas mãos.',
+        waMsg: 'Olá Stéfani! Amei o estilo Francesinha Vermelha Decorada e quero agendar.'
+      },
+      natural: {
+        assetKey: 'estiloNatural',
+        alt: 'Naturalidade e Banho de Gel',
+        desc: 'Realce da beleza natural com banho de gel protetor, superfície uniforme e brilho limpo que acompanha todos os seus compromissos.',
+        waMsg: 'Olá Stéfani! Amei o estilo Naturalidade e Banho de Gel e quero agendar.'
+      }
+    };
+
+    const styleTabs = document.querySelectorAll('.style-tab');
+    const stylePreviewImg = document.getElementById('stylePreviewImg');
+    const stylePreviewDesc = document.getElementById('stylePreviewDesc');
+    const stylePreviewCta = document.getElementById('stylePreviewCta');
+
+    function selectStyle(key) {
+      const data = STYLES_DATA[key];
+      if (!data) return;
+
+      styleTabs.forEach((tab) => {
+        const active = tab.dataset.style === key;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+      });
+
+      stylePreviewImg.classList.add('is-changing');
+      setTimeout(() => {
+        applyAssetImage(stylePreviewImg, data.assetKey);
+        stylePreviewImg.alt = data.alt;
+        stylePreviewDesc.textContent = data.desc;
+        stylePreviewCta.href = `https://wa.me/5517981552749?text=${encodeURIComponent(data.waMsg)}`;
+        stylePreviewImg.classList.remove('is-changing');
+      }, 180);
+    }
+
+    styleTabs.forEach((tab) => {
+      tab.addEventListener('click', () => selectStyle(tab.dataset.style));
+      tab.addEventListener('mouseenter', () => {
+        if (window.innerWidth >= 1024) selectStyle(tab.dataset.style);
+      });
+    });
+
+    /* ==========================================================================
+       FILTROS & ACORDEÃO DE SERVIÇOS (SEM PREÇOS)
+       ========================================================================== */
+    const filterButtons = document.querySelectorAll('.pill-btn');
+    const accordionItems = document.querySelectorAll('.accordion-item');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
+
+        accordionItems.forEach((item) => {
+          const match = filter === 'all' || item.dataset.category === filter;
+          item.classList.toggle('is-hidden', !match);
+        });
+      });
+    });
+
+    accordionItems.forEach((item) => {
+      const trigger = item.querySelector('.accordion-trigger');
+      trigger.addEventListener('click', () => {
+        const isOpen = item.classList.contains('is-open');
+        accordionItems.forEach((other) => {
+          other.classList.remove('is-open');
+          other.querySelector('.accordion-trigger').setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    /* ==========================================================================
+       BOTÕES MAGNÉTICOS & CARD FLUTUANTE INTERATIVO (DESKTOP)
+       ========================================================================== */
+    if (window.innerWidth >= 1024) {
+      document.querySelectorAll('.magnetic').forEach((btn) => {
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const x = (e.clientX - rect.left - rect.width / 2) * 0.16;
+          const y = (e.clientY - rect.top - rect.height / 2) * 0.16;
+          btn.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = 'translate3d(0, 0, 0)';
+        });
+      });
+
+      const heroFloatCard = document.getElementById('heroFloatCard');
+      const heroSection = document.getElementById('heroSection');
+      if (heroFloatCard && heroSection) {
+        heroSection.addEventListener('mousemove', (e) => {
+          heroMouseX = (e.clientX / window.innerWidth - 0.5) * 14;
+          heroMouseY = (e.clientY / window.innerHeight - 0.5) * 14;
+        });
+      }
+    }
+  </script>
+</body>
+</html>
